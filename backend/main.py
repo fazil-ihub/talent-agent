@@ -24,6 +24,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.get("/")
+def health_check():
+    return {"status": "ok", "message": "Talent Agent API is running"}
+
 @app.post("/generate")
 def generate_agent(data: AgentInput):
     # 0. Extract website content for deeper context (if provided)
